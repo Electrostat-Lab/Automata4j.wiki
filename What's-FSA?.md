@@ -1,13 +1,14 @@
 Finite-State-Automaton is represented as sequential states of logic, between every 2 states, a transition exists, a transition defines transiting from state A to state B, and each state processes an input (associated with the transition) and is capable of producing an output (defined by the present-state).
 
-Here is a simple diagram describing a Finite-State-Automaton in action, this is a deterministic FSA (each state accepts only and only one successor transition):
+_Here is a simple diagram describing a Finite-State-Automaton in action, this is a deterministic FSA (each state accepts only and only one successor transition):_
 
 ![image](https://github.com/Software-Hardware-Codesign/Automata4j/assets/60224159/da5c322e-dfa7-421d-aa62-1567614b6200)
 
-State-A: is the binary addition non-carry state.
-State-B: is the binary addition carry state.
+* State-A: is the binary addition non-carry state, it carries zero (0) as a default value.
+* State-B: is the binary addition carry state, it carries one (1) as a default value.
 
-Here is a tabulation form of the solution for this simple FSA pattern (Serial Adder): 
+_Here is a tabulation form of the solution for this simple FSA pattern (Serial Adder):_
+
 | Present State | Inputs of transition | Output of the present state | Next Assigned State (based on the output) | 
 |-------|--------|--------|-------------------------------------------|
 | State-A (Non-carry) | (0, 0) | 0 | State-A (Non-carry state) | 
