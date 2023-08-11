@@ -4,6 +4,10 @@ There are two common forms of State-Machines, the first one is known as the **_d
 
 ![image](https://github.com/Software-Hardware-Codesign/Automata4j/assets/60224159/bc69fd80-849c-4dcb-a831-1885bed5a25b)
 
+In this example, the following is true: 
+* State-A has only a single successor transition path of input value [1] pointing to State-B, and a single path of input value [0] pointing to State-C.
+* State-B has only a single successor transition path of the input value [0] pointing to State-A, and a single path of input value [1] pointing to another state of B.
+* State-C has only a single successor transition path of the input value [0] pointing to a new state of type C, and a single path of input value [1] pointing to a new state of type C.
 
 
 The second one is known as the **_non-deterministic Finite-State-Automaton_**, which involves other alternative ways of defining transition paths including but not limited to, multiple successor paths, and no input value for a transition (null-transitions).
