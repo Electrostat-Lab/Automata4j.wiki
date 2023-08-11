@@ -32,7 +32,10 @@ The second one is known as the **_non-deterministic Finite-State-Automaton_**, w
 > * For an NDFSA pattern, states can have multiple a-successor; where [a] is the input of the transition path.
 
 In this example, the following is true: 
-b
+* State-A is a starting state, and State-B is an accepting or terminating state.
+* State-A has two 1-successor (a successor transition of input value [1]).
+* State-B has a single 0-successor pointing to a new state of A.
+* This NDFSA pattern is equivalent to the above DFSA.
 
 _Examples of the recognizable patterns by this NDFSA:_ 
 * 1110, in the following path: > Start -> A **-1->** B **-1->** D **-1->** C **-0->** A -> End <
