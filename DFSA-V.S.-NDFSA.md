@@ -1,4 +1,4 @@
-There are two common forms of State-Machines, the first one is known as the **_deterministic Finite-State-Automaton_**, which involves _only and only_ a single determined successor transition path between each 2 states. Moreover, a transition must be specified for each input value.
+There are two common forms of State-Machines, the first one is known as the **_deterministic Finite-State-Automaton_**, which involves _only and only_ a single a-successor transition path arising from every state; where [a] is the transition input value. Moreover, a transition must be specified for each input value.
 
 * E.g: 
 
