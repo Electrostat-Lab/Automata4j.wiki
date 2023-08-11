@@ -4,11 +4,18 @@ There are two common forms of State-Machines, the first one is known as the **_d
 
 ![image](https://github.com/Software-Hardware-Codesign/Automata4j/assets/60224159/bc69fd80-849c-4dcb-a831-1885bed5a25b)
 
+> Notes: 
+> * Starting states are marked by this arrow `->`.
+> * Terminating states (aka. accepting states) are marked by double circles.
+> * A valid recognizable pattern can be instantiated by _starting from an arrow state `->` and finishing at a double-circled state_.
+> * For a DFSA pattern, the number of starting states is restricted to _only one_.
+> * For a DFSA pattern, at least a single state must be specified as an ending state (accepting/terminating).
+> * For a DFSA pattern, each state can only have a single a-successor transition path; where [a] is the transition input value.
+
 In this example, the following is true: 
 * State-A has only a single successor transition path of input value [1] pointing to State-B, and a single path of input value [0] pointing to State-C.
 * State-B has only a single successor transition path of the input value [0] pointing to State-A, and a single path of input value [1] pointing to another state of B.
 * State-C has only a single successor transition path of the input value [0] pointing to a new state of type C, and a single path of input value [1] pointing to a new state of type C.
-
 
 The second one is known as the **_non-deterministic Finite-State-Automaton_**, which involves other alternative ways of defining transition paths including but not limited to, multiple successor paths, and no input value for a transition (null-transitions).
 
@@ -20,6 +27,12 @@ The second one is known as the **_non-deterministic Finite-State-Automaton_**, w
 > * Starting states are marked by this arrow `->`.
 > * Terminating states (aka. accepting states) are marked by double circles.
 > * A valid recognizable pattern can be instantiated by _starting from an arrow state `->` and finishing at a double-circled state_.
+> * For an NDFSA pattern, at least a single state must be specified as a starting state (initiating).
+> * For an NDFSA pattern, at least a single state must be specified as an ending state (accepting/terminating).
+> * For an NDFSA pattern, states can have multiple a-successor; where [a] is the input of the transition path.
+
+In this example, the following is true: 
+b
 
 _Examples of the recognizable patterns by this NDFSA:_ 
 * 1110, in the following path: > Start -> A **-1->** B **-1->** D **-1->** C **-0->** A -> End <
@@ -38,7 +51,7 @@ _This NDFSA state transition graph rejects the following patterns:_
 * And any other patterns that have invalid paths using this NDFSA.
 
 
-NDFSA helps to build simpler transition graphs, in which any rule can be applied and states can have more than one successor transition and even multiple input values.
+NDFSA helps to build transition graphs easier, in which any rule can be applied and states can have more than one successor transition of the same input type and even multiple input values.
 
 NDFSA adds the value to easily define recognizable patterns (e.g: a set of strings, or even a set of solutions to a logical system), a recognizable pattern is defined by following one of the valid paths defined by this FSA state diagram, thus a single NDFSA pattern can define a subset of recognizable patterns (think of a game state with a tweakable subset of sequential actions).
 
