@@ -6,6 +6,7 @@ This page describes the use of Automata4j to implement both forms of Finite-Stat
 - [x] The deterministic pattern (DFSA).
 - [x] Recovering from a `TransitionPathNotUniqueException`.
 - [x] Injecting an NDFSA path into the DFSA pattern.
+- [x] More examples.
 
 ### 1) Create a Gradle project and add the dependencies:
 Find the latest version at: [![](https://img.shields.io/badge/Automata4j-latest_version-red)](https://github.com/Software-Hardware-Codesign/Automata4j/releases/)
