@@ -82,7 +82,8 @@ final AutoState<Speed, Vector3f> stateE = new EngineStart<>();
 final AutoState<Speed, Vector3f> stateAB = new TravelPath<>();
 /* Creates a transition path from stateE to stateAB */
 final TransitionPath<Speed, Vector3f> transitionPath = 
-                                               new TransitionPath<>("EngineStart-->StateAB", stateE, stateAB);
+                                               new TransitionPath<>("EngineStart-->StateAB", 
+                                                                           stateE, stateAB);
 /* Use the NDFSA transitional manager to traverse through the states with pre-defined input values */
 transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vector3f>() {
     @Override
@@ -110,7 +111,8 @@ final AutoState<Speed, Vector3f> stateE = new EngineStart<>();
 final AutoState<Speed, Vector3f> stateAB = new TravelPath<>();
 /* Creates a transition path from stateE to stateAB */
 final TransitionPath<Speed, Vector3f> transitionPath = 
-                                               new TransitionPath<>("EngineStart-->StateAB", stateE, stateAB);
+                                               new TransitionPath<>("EngineStart-->StateAB", 
+                                                                           stateE, stateAB);
 /* Use the NDFSA transitional manager to traverse through the states with pre-defined input values */
 transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vector3f>() {
     @Override
