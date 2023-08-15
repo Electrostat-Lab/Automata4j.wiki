@@ -28,7 +28,7 @@ repositories {
 }
 
 dependencies {
-    implementation "io.github.software-hardware-codesign:automata4j:1.0.0-pre-alpha"
+    implementation "io.github.software-hardware-codesign:automata4j:1.0.0-alpha"
 }
 ```
 ```bash
@@ -47,6 +47,27 @@ $ ./gradlew build
 > To implement this in a Game Loop using an NDFSA pattern, the following implementation routines are available:      
 > - Use a `Transition` object with a Next State assigned as the start state (Point A), and a `TransitionalListener` to assign the concurrent state (Point B) when the transition to the start state has been completed. 
 ```java
+/* define an NDFSA manager object */
+final TransitionalManager transitionalManager = new TransitionalManager();
+/* creates a state defining the transition between the 2 points (A, B) */
+/* the input value is of type Speed and the tracer object is of type Vector3f representing the location of the space ship
+   after traveling the required distance */
+/* travels from point A to point B */
+final AutoState<Speed, Vector3f> stateAB = new TravelPath<>();
+/* travels from point B back to point A*/
+final AutoState<Speed, Vector3f> stateBA = new TravelPath<>();
+/* Assigns the start state */
+transitionalManager.assignNextState(stateAB);
+/* Use the NDFSA transitional manager to traverse through the states with pre-defined input values */
+transitionalManager.transit(new TransitionalListener<Speed, Vector3f>() {
+    @Override
+    public void onTransition(AutoState<Speed, Vector3f> presentState) {
+        /* assigns the next state and starts the transition */
+        transitionalManager.assignNextState(stateBA);
+        /* transits to stateBA without dispatching an event on finishing transition */
+        transitionalManager.transit(null);
+    }
+}); 
 
 ```
 > - Use a `TransitionPath` object with 2 AutoStates, a present state, and a next state, the `TransitionalManager` assigns and transits to the present state and then assigns the next state, but it will never transit to the next state unless an explicit dispatch to the transit function is invoked in a registered `TransitionalListener` object.
