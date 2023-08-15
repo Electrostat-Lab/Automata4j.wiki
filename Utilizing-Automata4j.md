@@ -68,12 +68,29 @@ transitionalManager.transit(new TransitionalListener<Speed, Vector3f>() {
         transitionalManager.transit(null);
     }
 }); 
-
 ```
 > - Use a `TransitionPath` object with 2 AutoStates, a present state, and a next state, the `TransitionalManager` assigns and transits to the present state and then assigns the next state, but it will never transit to the next state unless an explicit dispatch to the transit function is invoked in a registered `TransitionalListener` object.
 
-
 ```java
+/* define an NDFSA manager object */
+final TransitionalManager transitionalManager = new TransitionalManager();
+/* creates a state defining the transition between the 2 points (A, B) */
+/* the input value is of type Speed and the tracer object is of type Vector3f 
+   representing the location of the space ship after traveling the required distance */
+/* travels from point A to point B */
+final AutoState<Speed, Vector3f> stateAB = new TravelPath<>();
+/* travels from point B back to point A*/
+final AutoState<Speed, Vector3f> stateBA = new TravelPath<>();
+/* Creates a transition path along points A-B then B-A */
+final TransitionPath<Speed, Vector3f> transitionPath = new TransitionPath<>("AB-BA Path", stateAB, stateBA);
+/* Use the NDFSA transitional manager to traverse through the states with pre-defined input values */
+transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vector3f>() {
+    @Override
+    public void onTransition(AutoState<Speed, Vector3f> presentState) {
+        /* transits to stateBA without dispatching an event on finishing transition */
+        transitionalManager.transit(null);
+    }
+}); 
 ```
 
 3) The deterministic pattern (DFSA): 
