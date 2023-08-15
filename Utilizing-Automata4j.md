@@ -127,8 +127,28 @@ transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vect
 * Other advanced implementations can recover this exception by suggesting other transition paths for the SpaceShip.
 * Other implementations will internally increment a counter for the repeated transition paths and recover from this exception by changing the name of the transition path and re-using it (See **DFSA Hacking below**).
 
-> * This snippet shows an example of recovering by suggesting other paths: 
+> * This snippet shows an example of recovering by using other paths: 
 ```java
+transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vector3f>() {
+    @Override
+    public void onTransition(AutoState<Speed, Vector3f> stateE) {
+        /* transits to stateAB without dispatching an event on finishing transition */
+        try {
+            transitionalManager.transit((stateAB) -> 
+                 transitionalManager.transit(transitionPath, null));
+        } catch (TransitionPathNotUniqueException e) {
+            Logger.getLogger("Suggesting other paths").fine("Using other paths");
+            final AutoState<Speed, Vector3f> stateBA = new TravelPath<>();
+            /* reallocates a new chunk for the new transition path */
+            /* This new transition path achieves the same previous transition path goals 
+               which is to travel from point A to point B*/
+            /* This new transition path commands the SpaceShip to travel from point B back to point A, then 
+               from point A again to point B*/
+            transitionPath = new TransitionPath(transitionPath.getName(), stateBA, stateAB);
+            transitionalManager.transit(transitionPath, (localStateBA) -> transitionalManager.transit(null));
+        }      
+    }
+}); 
 ```
 
 ### 5) Injecting an NDFSA path into the DFSA pattern: 
