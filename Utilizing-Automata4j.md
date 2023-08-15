@@ -39,13 +39,13 @@ $ ./gradlew build
 2) The non-deterministic pattern (NDFSA):
 
 * Recall, a SpaceShip traveling from point A to point B with speed [x].
-* Recall, point A is an Engine Start state, and point B is a Docking state.
-* Recall, the path marked from point A to point B is the transition path with an input value [x] representing the speed of the SpaceShip.
-* An NDFSA pattern can have multiple start states and doesn't assert the uniqueness of a transition path, which means a transition path from point A to point B with an input value [x] may repeat without any runtime consequences.
-* In this case, if a transition path is defined from point B back to point A with speed [x], the SpaceShip can return back from point A to point B using the previous transition path without any runtime consequences.
+* Recall, state AB is a travel path state traveling from point A to point B, and state BA is a travel return state traveling from point B back to point A.
+* Recall, the path marked from state AB to state BA is the transition path with an input value [x] representing the speed of the SpaceShip.
+* An NDFSA pattern can have multiple start states and doesn't assert the uniqueness of a transition path, which means a transition path from state AB to state BA with an input value [x] may repeat without any runtime consequences.
+* In this case, if a transition path is defined from state AB back to state BA with speed [x], the SpaceShip can travel back from state AB to state BA using the previous transition path without any runtime consequences.
 
 > To implement this in a Game Loop using an NDFSA pattern, the following implementation routines are available:      
-> - Use a `Transition` object with a Next State assigned as the start state (Point A), and a `TransitionalListener` to assign the concurrent state (Point B) when the transition to the start state has been completed. 
+> - Use a `Transition` object with a Next State assigned as the start state (state AB), and a `TransitionalListener` to assign the concurrent state (state BA) when the transition to the start state has been completed. 
 ```java
 /* define an NDFSA manager object */
 final TransitionalManager transitionalManager = new TransitionalManager();
@@ -82,7 +82,8 @@ final AutoState<Speed, Vector3f> stateAB = new TravelPath<>();
 /* travels from point B back to point A*/
 final AutoState<Speed, Vector3f> stateBA = new TravelPath<>();
 /* Creates a transition path along points A-B then B-A */
-final TransitionPath<Speed, Vector3f> transitionPath = new TransitionPath<>("AB-BA Path", stateAB, stateBA);
+final TransitionPath<Speed, Vector3f> transitionPath = 
+                                               new TransitionPath<>("AB-BA Path", stateAB, stateBA);
 /* Use the NDFSA transitional manager to traverse through the states with pre-defined input values */
 transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vector3f>() {
     @Override
