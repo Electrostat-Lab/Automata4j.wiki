@@ -8,6 +8,7 @@ This page describes the use of Automata4j to implement both forms of Finite-Stat
 - [x] Injecting an NDFSA path into the DFSA pattern.
 
 ### 1) Create a Gradle project and add the dependencies:
+Find the latest version at: [![](https://img.shields.io/badge/Automata4j-latest_version-red)](https://github.com/Software-Hardware-Codesign/Automata4j/releases/)
 ```bash
 # initialize a gradle project and build
 $ gradle init # select Java and JUnit
