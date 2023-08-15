@@ -156,7 +156,7 @@ transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vect
 
 ### 5) Injecting an NDFSA path into the DFSA pattern: 
 * There are 2 known ways (or at least hacks!) that could break the TransitionPath uniqueness assertion in a DFSA pattern:
-> * Use a Transition object instead and simulate a transition path, repeating the same path again.
+> * Using a Transition object instead and simulating a transition path, repeating the same path again.
 > * Changing the transition path object name using `TransitionPath#setName(String)` before transiting using this path will bypass the assertion of uniqueness.
 > * By bypassing the assertion of transition paths' uniqueness, the DFSA pattern can now have some NDFSA transition patterns, hence a hybrid Finite-State-Automaton pattern is created.
 
