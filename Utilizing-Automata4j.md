@@ -1,12 +1,13 @@
 This page describes the use of Automata4j to implement both forms of Finite-State-Automata, the Non-deterministic, and Deterministic patterns.
 
-This tutorial discusses the following: 
+## This tutorial discusses the following: 
 - [x] Create a Gradle project and add the dependencies.
 - [x] The non-deterministic pattern (NDFSA).
 - [x] The deterministic pattern (DFSA).
+- [x] Recovering from a `TransitionPathNotUniqueException`.
 - [x] Injecting an NDFSA path into the DFSA pattern.
 
-1) Create a Gradle project and add the dependencies:
+### 1) Create a Gradle project and add the dependencies:
 ```bash
 # initialize a gradle project and build
 $ gradle init # select Java and JUnit
@@ -19,7 +20,7 @@ plugins {
 }
 
 application {
-    mainClass = 'com.example.Main'
+    mainClass.set("com.example.Main")
 }
 
 repositories {
@@ -36,7 +37,7 @@ dependencies {
 $ ./gradlew build
 ```
 
-2) The non-deterministic pattern (NDFSA):
+### 2) The non-deterministic pattern (NDFSA):
 
 * Recall, a SpaceShip traveling from point A to point B with speed [x].
 * Recall, state E is an Engine Start state, and state AB is a travel state traveling from point A to point B.
@@ -49,7 +50,6 @@ $ ./gradlew build
 ```java
 /* define an NDFSA manager object */
 final TransitionalManager transitionalManager = new TransitionalManager();
-/* creates a state defining the transition between the 2 points (A, B) */
 /* the input value is of type Speed and the tracer object is of type Vector3f 
    representing the location of the space ship after traveling the required distance */
 /* the engine start state */
@@ -74,7 +74,6 @@ transitionalManager.transit(new TransitionalListener<Speed, Vector3f>() {
 ```java
 /* define an NDFSA manager object */
 final TransitionalManager transitionalManager = new TransitionalManager();
-/* creates a state defining the transition between the 2 points (A, B) */
 /* the input value is of type Speed and the tracer object is of type Vector3f 
    representing the location of the space ship after traveling the required distance */
 /* the engine start state */
@@ -95,9 +94,62 @@ transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vect
 }); 
 ```
 
-3) The deterministic pattern (DFSA): 
-* Recall, that the SpaceShip from the previous 
+### 3) The deterministic pattern (DFSA): 
+* Recall, that the SpaceShip from the previous example is not capable of repeating the transition path that 
+starts by starting the engine and then commands the SpaceShip to travel from point A to point B (in the context of if point B is for example a new planet or a new Galaxy).
+* A DeterministicManager comes into play, in which the path "EngineStart-->StateAB" is asserted to be unique and not repeat.
 
-4) Injecting an NDFSA path into the DFSA pattern: 
+```java
+/* define a DFSA manager object */
+final TransitionalManager transitionalManager = new DeterministicManager();
+/* the input value is of type Speed and the tracer object is of type Vector3f 
+   representing the location of the space ship after traveling the required distance */
+/* the engine start state */
+final AutoState<Speed, Vector3f> stateE = new EngineStart<>();
+/* travels from point A back to point B*/
+final AutoState<Speed, Vector3f> stateAB = new TravelPath<>();
+/* Creates a transition path from stateE to stateAB */
+final TransitionPath<Speed, Vector3f> transitionPath = 
+                                               new TransitionPath<>("EngineStart-->StateAB", stateE, stateAB);
+/* Use the NDFSA transitional manager to traverse through the states with pre-defined input values */
+transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vector3f>() {
+    @Override
+    public void onTransition(AutoState<Speed, Vector3f> presentState) {
+        /* transits to stateAB without dispatching an event on finishing transition */
+        transitionalManager.transit(null);
+        /* subsequent dispatch using this transition path will result in a TransitionPathNotUniqueException */
+    }
+}); 
+```
+### 4) Catching and recovering from `TransitionPathNotUniqueException`: 
+* Catching and recovering from a `TransitionPathNotUniqueException` is one of the keys to best practices of using a DFSA pattern.
+* It's your choice of the type of exception recovery you choose, simple implementations can recover that by displaying a GUI dialog or a user message telling the user that this action (of utilizing this transition path again) is prohibited.
+* Other advanced implementations can recover this exception by suggesting other transition paths for the SpaceShip.
+* Other implementations will internally increment a counter for the repeated transition paths and recover from this exception by changing the name of the transition path and re-using it (See **DFSA Hacking below**).
 
-5) For advanced usages, see the examples: 
+> * This snippet shows an example of recovering by suggesting other paths: 
+```java
+```
+
+### 5) Injecting an NDFSA path into the DFSA pattern: 
+* There are 2 known ways (or at least hacks!) that could break the TransitionPath uniqueness assertion in a DFSA pattern:
+> * Use a Transition object instead and simulate a transition path, repeating the same path again.
+> * Changing the transition path object name using `TransitionPath#setName(String)` before transiting using this path will bypass the assertion of uniqueness.
+> * By bypassing the assertion of transition paths' uniqueness, the DFSA pattern can now have some NDFSA transition patterns, hence a hybrid Finite-State-Automaton pattern is created.
+
+```java
+// hacking the DFSA pattern!
+transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vector3f>() {
+    @Override
+    public void onTransition(AutoState<Speed, Vector3f> stateE) {
+        /* transits to stateAB without dispatching an event on finishing transition */
+        transitionalManager.transit((stateAB) -> {
+             transitionPath.setName(transitionPath.getName() + "*");
+             /* runtime consequences have been hypnotized */
+             transitionalManager.transit(transitionPath, null);
+        });        
+    }
+}); 
+```
+
+### 6) For advanced usages, see the examples.
