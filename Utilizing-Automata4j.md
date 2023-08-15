@@ -39,32 +39,32 @@ $ ./gradlew build
 2) The non-deterministic pattern (NDFSA):
 
 * Recall, a SpaceShip traveling from point A to point B with speed [x].
-* Recall, state AB is a travel path state traveling from point A to point B, and state BA is a travel return state traveling from point B back to point A.
-* Recall, the path marked from state AB to state BA is the transition path with an input value [x] representing the speed of the SpaceShip.
-* An NDFSA pattern can have multiple start states and doesn't assert the uniqueness of a transition path, which means a transition path from state AB to state BA with an input value [x] may repeat without any runtime consequences.
-* In this case, if a transition path is defined from state AB back to state BA with speed [x], the SpaceShip can travel back from state AB to state BA using the previous transition path without any runtime consequences.
+* Recall, state E is an Engine Start state, and state AB is a travel state traveling from point A to point B.
+* Recall, the path marked from state E to state AB is the transition path with an input value [x] representing the speed of the SpaceShip.
+* An NDFSA pattern can have multiple start states and doesn't assert the uniqueness of a transition path, which means a transition path from state E to state AB with an input value [x] may repeat without any runtime consequences.
+* In this case, if a transition path is defined from state E back to state AB with speed [x], the SpaceShip can repeat the previous transition path without any runtime consequences.
 
 > To implement this in a Game Loop using an NDFSA pattern, the following implementation routines are available:      
-> - Use a `Transition` object with a Next State assigned as the start state (state AB), and a `TransitionalListener` to assign the concurrent state (state BA) when the transition to the start state has been completed. 
+> - Use a `Transition` object with a Next State assigned as the engine start state (state E), and a `TransitionalListener` to assign the concurrent travel state (state AB) when the transition to the start state has been completed. 
 ```java
 /* define an NDFSA manager object */
 final TransitionalManager transitionalManager = new TransitionalManager();
 /* creates a state defining the transition between the 2 points (A, B) */
 /* the input value is of type Speed and the tracer object is of type Vector3f 
    representing the location of the space ship after traveling the required distance */
-/* travels from point A to point B */
+/* the engine start state */
+final AutoState<Speed, Vector3f> stateE = new EngineStart<>();
+/* travels from point A back to point B*/
 final AutoState<Speed, Vector3f> stateAB = new TravelPath<>();
-/* travels from point B back to point A*/
-final AutoState<Speed, Vector3f> stateBA = new TravelPath<>();
-/* Assigns the start state */
-transitionalManager.assignNextState(stateAB);
+/* Assigns the engine start state */
+transitionalManager.assignNextState(stateE);
 /* Use the NDFSA transitional manager to traverse through the states with pre-defined input values */
 transitionalManager.transit(new TransitionalListener<Speed, Vector3f>() {
     @Override
     public void onTransition(AutoState<Speed, Vector3f> presentState) {
         /* assigns the next state and starts the transition */
-        transitionalManager.assignNextState(stateBA);
-        /* transits to stateBA without dispatching an event on finishing transition */
+        transitionalManager.assignNextState(stateAB);
+        /* transits to stateAB without dispatching an event on finishing transition */
         transitionalManager.transit(null);
     }
 }); 
@@ -77,25 +77,26 @@ final TransitionalManager transitionalManager = new TransitionalManager();
 /* creates a state defining the transition between the 2 points (A, B) */
 /* the input value is of type Speed and the tracer object is of type Vector3f 
    representing the location of the space ship after traveling the required distance */
-/* travels from point A to point B */
+/* the engine start state */
+final AutoState<Speed, Vector3f> stateE = new EngineStart<>();
+/* travels from point A back to point B*/
 final AutoState<Speed, Vector3f> stateAB = new TravelPath<>();
-/* travels from point B back to point A*/
-final AutoState<Speed, Vector3f> stateBA = new TravelPath<>();
-/* Creates a transition path along points A-B then B-A */
+/* Creates a transition path from stateE to stateAB */
 final TransitionPath<Speed, Vector3f> transitionPath = 
-                                               new TransitionPath<>("AB-BA Path", stateAB, stateBA);
+                                               new TransitionPath<>("EngineStart-->StateAB", stateE, stateAB);
 /* Use the NDFSA transitional manager to traverse through the states with pre-defined input values */
 transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vector3f>() {
     @Override
     public void onTransition(AutoState<Speed, Vector3f> presentState) {
-        /* transits to stateBA without dispatching an event on finishing transition */
+        /* transits to stateAB without dispatching an event on finishing transition */
         transitionalManager.transit(null);
+        /* the previous transition path can repeat again since this pattern is an NDFSA */
     }
 }); 
 ```
 
 3) The deterministic pattern (DFSA): 
-
+* Recall, that the SpaceShip from the previous 
 
 4) Injecting an NDFSA path into the DFSA pattern: 
 
