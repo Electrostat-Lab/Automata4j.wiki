@@ -50,8 +50,8 @@ $ ./gradlew build
 /* define an NDFSA manager object */
 final TransitionalManager transitionalManager = new TransitionalManager();
 /* creates a state defining the transition between the 2 points (A, B) */
-/* the input value is of type Speed and the tracer object is of type Vector3f representing the location of the space ship
-   after traveling the required distance */
+/* the input value is of type Speed and the tracer object is of type Vector3f 
+   representing the location of the space ship after traveling the required distance */
 /* travels from point A to point B */
 final AutoState<Speed, Vector3f> stateAB = new TravelPath<>();
 /* travels from point B back to point A*/
