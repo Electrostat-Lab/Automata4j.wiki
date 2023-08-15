@@ -175,4 +175,6 @@ transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vect
 }); 
 ```
 
-### 6) For advanced usages, see the examples.
+### 6) For advanced usages, see the examples: 
+- [x] [SerialAdder - A simple example for an NDFSA pattern](https://github.com/Software-Hardware-Codesign/Automata4j/blob/master/automata4j-examples/src/main/java/com/avrsandbox/fsa/example/simple/ndfsa/SerialAdder.java).
+- [x] [TestDeterministicFiniteState - A testcase for a DFSA pattern](https://github.com/Software-Hardware-Codesign/Automata4j/blob/master/automata4j-examples/src/main/java/com/avrsandbox/fsa/example/simple/dfsa/TestDeterministicFiniteState.java).
