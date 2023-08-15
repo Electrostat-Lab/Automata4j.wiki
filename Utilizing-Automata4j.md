@@ -145,10 +145,11 @@ transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vect
             /* reallocates a new chunk for the new transition path */
             /* This new transition path achieves the same previous transition path goals 
                which is to travel from point A to point B*/
-            /* This new transition path commands the SpaceShip to travel from point B back to point A, then 
-               from point A again to point B*/
+            /* This new transition path commands the SpaceShip to travel from 
+               point B back to point A, then from point A again to point B*/
             transitionPath = new TransitionPath(transitionPath.getName(), stateBA, stateAB);
-            transitionalManager.transit(transitionPath, (localStateBA) -> transitionalManager.transit(null));
+            transitionalManager.transit(transitionPath, 
+                                          (localStateBA) -> transitionalManager.transit(null));
         }      
     }
 }); 
