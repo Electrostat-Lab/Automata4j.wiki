@@ -1,4 +1,4 @@
-![architecture_01](https://github.com/Software-Hardware-Codesign/Automata4j/assets/60224159/b9e73ae0-dfd0-4aab-b685-9344763c3f70)
+<img src="https://github.com/Software-Hardware-Codesign/Automata4j/blob/master/archives/architecture.png"/>
 
 Welcome to the Automata4j wiki!
 
