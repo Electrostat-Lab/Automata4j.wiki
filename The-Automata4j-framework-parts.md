@@ -1,4 +1,4 @@
-The Automata4j framework is an advanced finite-state-automaton API for JVM and Android applications featuring both the Deterministic and the Non-deterministic finite-state-automata patterns.
+The Automata4j framework is an advanced finite-state-automaton API for JVM and Android applications featuring both the _Deterministic_ and the _Non-deterministic_ finite-state-automata patterns.
 
 This page describes the different parts of the API, although you could instantiate them easily from the class paradigm on the **Home page** or the **README**.
 
