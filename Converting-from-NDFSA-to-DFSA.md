@@ -7,7 +7,9 @@ Both NDFSA and DFSA have identical computational capabilities and conversion bet
 
 For example, considering this NDFSA Pattern: 
 
-![image](https://github.com/Software-Hardware-Codesign/Automata4j/assets/60224159/0a038912-d765-4834-8eb3-86ff931dd745)
+| An NDFSA Pattern | its equivalent DFSA pattern | 
+| ----------------- | ---------------------------|
+| ![image](https://github.com/Software-Hardware-Codesign/Automata4j/assets/60224159/0a038912-d765-4834-8eb3-86ff931dd745) | ![image](https://github.com/Software-Hardware-Codesign/Automata4j/assets/60224159/469ce759-f4c7-4313-8388-acbdefb771aa) | 
 
 * The tabulation form of this NDFSA can be described as follows: 
 
