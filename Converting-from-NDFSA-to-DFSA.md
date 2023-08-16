@@ -25,4 +25,16 @@ For example, considering this NDFSA Pattern:
 > * Vertex A and Vertex B are both starting vertices, the final merge is vertex {A, B}.
 2) Find the valid successor arcs emanating from the starting vertices and terminating at the accepting vertices.
 > * Starting from vertex A, valid arcs are {AC} with input value [0].
-> * Starting from vertex B, valid arcs are {BC} and {BA, AC} with input values [1] and [1, 0] respectively.
+> * Starting from vertex B, valid arcs are {C} and {A, AC} with input values [1] and [1, 0] respectively.
+3) Merge the starting vertices, in this case, into {AB}.
+4) The remaining valid successor paths are {AC} and {C}.
+5) Construct 2 parallel finite-state paths starting from vertexes {AC} and {C} respectively following the starting vertex {AB}.
+> * Such that, AB --> AC and AB --> C.
+> * Each new starting vertex (whether {AC} or {C}) has their own valid paths.
+> * Valid successor paths for vertex {C} are the 0-successor paths {CB, CA} and the 1-successor path {CA}.
+> * Merge {CB, CA} into {ABC} with 2 successor paths, a 0-successor path and a 1-successor path pointing back to the vertex {AC} (one of the remaining vertexes).
+6) Vertex {C} finds its 0-successor path {AB} and its 1-successor path {C} to be compatible with the _DFSA transition table_.
+7) Vertex {AC} finds its 0-successor path {ABC} and its 1-successor path {A} to be compatible with the _DFSA transition table_.
+8) Vertex {A} finds its 0-successor path {C}, and since vertex {A} doesn't have an actual 1-successor path in the original transition graph, then it's replaced by a 1-successor path to a {φ} vertex aka. null or empty set.
+
+ 
