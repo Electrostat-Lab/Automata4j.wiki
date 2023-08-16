@@ -22,3 +22,5 @@ For example, considering this NDFSA Pattern:
 > In this case: 
 > * Vertex A and Vertex B are both starting vertices, the final merge is vertex {A, B}.
 2) Find the valid successor arcs emanating from the starting vertices and terminating at the accepting vertices.
+> * Starting from vertex A, valid arcs are {AC} with input value [0].
+> * Starting from vertex B, valid arcs are {BC} and {BA, AC} with input values [1] and [1, 0] respectively.
