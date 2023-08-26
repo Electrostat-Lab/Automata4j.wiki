@@ -6,6 +6,7 @@ This page describes the use of Automata4j to implement both forms of Finite-Stat
 - [x] The deterministic pattern (DFSA).
 - [x] Recovering from a `TransitionPathNotUniqueException`.
 - [x] Injecting an NDFSA path into the DFSA pattern.
+- [x] Cascading transitions in a state machine.
 - [x] More examples.
 
 ### 1) Create a Gradle project and add the dependencies:
@@ -176,7 +177,16 @@ transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vect
     }
 }); 
 ```
+### 6) Cascading transitions in a state machine: 
+* To cascade transitions in a state machine, a data structure is required to store the `AutoStates` for the `TransitionalManager`, the abstraction on the `TransitionalManager` can then assign and transit the states accordingly.
+* The best abstract data structure that is compatible with the finite-state-automaton is the `Queue`.
+* To avoid code duplicates, the adaptation pattern `CascadedTransition` adapts the base `TransitionPath` to accommodate more than 2 `AutoStates` via a Queue object.
+* The `Queue` introduced in the `CascadedTransition` is an abstract data type (ADT) that is left to the user implementation, however, there are some popular implementations provided through `CascadedTransition.QueueImplementation` in addition to the default implementation.
+* A `Queue` generally operates in a first-in-first-out (FIFO) principle, though its operation in Java is implementation-wise, for example, a `Deque` (pronounced D.K) (aka. Double-ended Queue) is a base implementation for the Queue that provides the ability to operate in a last-in-first-out (LIFO) order, and there are other implementations that can remove specific items from the middle of the collection ignoring the original order (FIFO order).
+* An `ArrayDeque` provides a circular array data structure for a Queue, very useful for inserting states at the beginning of the array (using the `CascadedTransition#assignPresentState(AutoState)`) or at the end of the array (using the `CascadedTransition#assignNextState(AutoState)`).
+* A `LinkedList` is another implementation of the `Deque` that can operate in a LIFO fashion, LinkedList provides a nodal-system to control adding/removing nodes, both the `head` and the `tail` can be involved in both the operations. 
 
-### 6) For advanced usages, see the examples: 
+### 7) For advanced usages, see the examples: 
 - [x] [SerialAdder - A simple example for an NDFSA pattern](https://github.com/Software-Hardware-Codesign/Automata4j/blob/master/automata4j-examples/src/main/java/com/avrsandbox/fsa/example/simple/ndfsa/SerialAdder.java).
-- [x] [TestDeterministicFiniteState - A testcase for a DFSA pattern](https://github.com/Software-Hardware-Codesign/Automata4j/blob/master/automata4j-examples/src/main/java/com/avrsandbox/fsa/example/simple/dfsa/TestDeterministicFiniteState.java).
+- [x] [TestDeterministicFiniteState - A test case for a DFSA pattern](https://github.com/Software-Hardware-Codesign/Automata4j/blob/master/automata4j-examples/src/main/java/com/avrsandbox/fsa/example/simple/dfsa/TestDeterministicFiniteState.java).
+- [x] [TestCascadeTransitions - A test case for cascading transitions in a state machine](https://github.com/Software-Hardware-Codesign/Automata4j/blob/master/automata4j-examples/src/main/java/com/avrsandbox/fsa/example/cascadable/TestCascadeTransitions.java)
