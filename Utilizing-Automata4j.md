@@ -188,7 +188,8 @@ transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vect
             transitionalManager.transit((stateAB) -> 
                  transitionalManager.transit(transitionPath, null));
         } catch (TransitionPathNotUniqueException e) {
-            Logger.getLogger("Extracting states from the transition path").fine("Using the same transitions");
+            Logger.getLogger("Extracting states from the transition path")
+                  .fine("Using the same transitions");
             transitionalManager.assignNextState(transitionPath.getPresentState());
             transitionalManager.transit((presentState) -> {
                  transitionalManager.assignNextState(transitionPath.getNextState());
