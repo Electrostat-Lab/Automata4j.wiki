@@ -162,9 +162,10 @@ transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vect
 > * Using a Transition object instead and simulating a transition path, repeating the same path again.
 > * Changing the transition path object name using `TransitionPath#setName(String)` before transiting using this path will bypass the assertion of uniqueness.
 > * By bypassing the assertion of transition paths' uniqueness, the DFSA pattern can now have some NDFSA transition patterns, hence a hybrid Finite-State-Automaton pattern is created.
+> * By catching the `TransitionPathNotUniqueException`, and recovering from it by changing the transition path name (_see the previous_) or extracting the transition path and assigning its states directly to the transitional manager (machine) object.
 
 ```java
-// hacking the DFSA pattern!
+// hacking the DFSA pattern by changing the transition path name!
 transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vector3f>() {
     @Override
     public void onTransition(AutoState<Speed, Vector3f> stateE) {
@@ -177,6 +178,27 @@ transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vect
     }
 }); 
 ```
+```java
+// hacking the DFSA pattern by extracting the machine states from a transition path!
+transitionalManager.transit(transitionPath, new TransitionalListener<Speed, Vector3f>() {
+    @Override
+    public void onTransition(AutoState<Speed, Vector3f> stateE) {
+        /* transits to stateAB without dispatching an event on finishing transition */
+        try {
+            transitionalManager.transit((stateAB) -> 
+                 transitionalManager.transit(transitionPath, null));
+        } catch (TransitionPathNotUniqueException e) {
+            Logger.getLogger("Extracting states from the transition path").fine("Using the same transitions");
+            transitionalManager.assignNextState(transitionPath.getPresentState());
+            transitionalManager.transit((presentState) -> {
+                 transitionalManager.assignNextState(transitionPath.getNextState());
+                 transitionalManager.transit(null);
+            });
+        }
+    }
+});
+```
+
 ### 6) Cascading transitions in a state machine: 
 * To cascade transitions in a state machine, a data structure is required to store the `AutoStates` for the `TransitionalManager`, the abstraction on the `TransitionalManager` can then assign and transit the states accordingly.
 * The best abstract data structure that is compatible with the finite-state-automaton is the `Queue`.
