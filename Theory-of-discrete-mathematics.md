@@ -11,3 +11,7 @@
 * Time-warp machines (TWM), a new subdivision branch of state-machines.
 * Finite-state-machines in embedded systems (WIP).
 * Finite-state-machines in ML algorithm processing (WIP).
+
+-------
+
+### 1) Sets & Relations: 
